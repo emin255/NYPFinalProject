@@ -1,19 +1,19 @@
-package model;
+package model.model;
 
 import java.util.Objects;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <isim>, <tarih> — <review sonrası ne değişti>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 public abstract class User {
     private final String id;
     private String name;
     private String surname;
-    // TODO karar bekliyor: year giriş yılı mı, kaçıncı sınıf mı? Instructor için anlamlı mı?
-    // UML'de User'da durduğu için burada bırakıldı.
+    // TODO (decision pending): is year the entry year or the current class year? Is it meaningful for Instructor?
+    // Kept in User because that is where the UML puts it.
     private short year;
 
     protected User(String id, String name, String surname, short year) {
         if (id == null || id.isBlank()) {
-            throw new IllegalArgumentException("id boş olamaz");
+            throw new IllegalArgumentException("id cannot be null or blank");
         }
         this.id = id;
         this.name = name;

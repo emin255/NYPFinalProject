@@ -1,14 +1,18 @@
-package model;
+package model.model;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <isim>, <tarih> — <review sonrası ne değişti>
-/** Course With Grade: transkriptteki bir (ders, not) çifti. */
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+
+import model.Course;
+import model.LetterGrade;
+
+/** Course With Grade: one (course, grade) pair in a transcript. */
 public class CWG {
     private final Course course;
     private final LetterGrade grade;
 
     public CWG(Course course, LetterGrade grade) {
         if (course == null || grade == null) {
-            throw new IllegalArgumentException("course ve grade boş olamaz");
+            throw new IllegalArgumentException("course and grade cannot be null");
         }
         this.course = course;
         this.grade = grade;

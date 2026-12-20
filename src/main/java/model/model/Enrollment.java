@@ -1,9 +1,9 @@
-package model;
+package model.model;
 
 import java.time.LocalDate;
 import java.util.Objects;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <isim>, <tarih> — <review sonrası ne değişti>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 public class Enrollment {
     private final String enrollmentId;
     private final Student student;
@@ -14,10 +14,10 @@ public class Enrollment {
     public Enrollment(String enrollmentId, Student student, Section section,
                       LocalDate dateOfEnrollment, STATUS status) {
         if (enrollmentId == null || enrollmentId.isBlank()) {
-            throw new IllegalArgumentException("enrollmentId boş olamaz");
+            throw new IllegalArgumentException("enrollmentId cannot be null or blank");
         }
         if (student == null || section == null || dateOfEnrollment == null || status == null) {
-            throw new IllegalArgumentException("student, section, dateOfEnrollment, status boş olamaz");
+            throw new IllegalArgumentException("student, section, dateOfEnrollment and status cannot be null");
         }
         this.enrollmentId = enrollmentId;
         this.student = student;
@@ -34,7 +34,7 @@ public class Enrollment {
 
     public void setStatus(STATUS status) {
         if (status == null) {
-            throw new IllegalArgumentException("status boş olamaz");
+            throw new IllegalArgumentException("status cannot be null or blank");
         }
         this.status = status;
     }

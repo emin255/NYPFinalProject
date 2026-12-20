@@ -1,11 +1,13 @@
-package model;
+package model.model;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <isim>, <tarih> — <review sonrası ne değişti>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 public class Course {
     private final String courseCode;
     private String title;
@@ -15,10 +17,10 @@ public class Course {
 
     public Course(String courseCode, String title, int credits, String department) {
         if (courseCode == null || courseCode.isBlank()) {
-            throw new IllegalArgumentException("courseCode boş olamaz");
+            throw new IllegalArgumentException("courseCode cannot be null or blank");
         }
         if (credits <= 0) {
-            throw new IllegalArgumentException("credits pozitif olmalı");
+            throw new IllegalArgumentException("credits must be positive");
         }
         this.courseCode = courseCode;
         this.title = title;
@@ -27,14 +29,34 @@ public class Course {
         this.prerequisites = new ArrayList<>();
     }
 
-    // TODO karar bekliyor: önkoşul döngüsü (A -> B, B -> A) engellenecek mi, engellenecekse kim engelleyecek?
     public void addPrerequisite(Course course) {
-        if (course == null || course == this) {
-            throw new IllegalArgumentException("Geçersiz önkoşul");
+        if (course == null) {
+            throw new IllegalArgumentException("Prerequisite cannot be null");
+        }
+        if (course.equals(this) || course.dependsOn(this)) {
+            throw new IllegalArgumentException("Adding " + course.courseCode + " as a prerequisite of "
+                    + courseCode + " would create a cycle");
         }
         if (!prerequisites.contains(course)) {
             prerequisites.add(course);
         }
+    }
+
+    /** Returns true if target is reachable from this course through the prerequisite chain. */
+    private boolean dependsOn(Course target) {
+        return dependsOn(target, new HashSet<>());
+    }
+
+    private boolean dependsOn(Course target, Set<Course> visited) {
+        if (!visited.add(this)) {
+            return false; // already explored on another branch
+        }
+        for (Course p : prerequisites) {
+            if (p.equals(target) || p.dependsOn(target, visited)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public void removePrerequisite(Course course) {
@@ -46,14 +68,14 @@ public class Course {
     public int getCredits() { return credits; }
     public String getDepartment() { return department; }
 
-    /** Salt okunur görünüm: listeyi dışarıdan değiştirmek için addPrerequisite / removePrerequisite kullanılır. */
+    /** Read-only view; use addPrerequisite / removePrerequisite to modify. */
     public List<Course> getPrerequisites() { return Collections.unmodifiableList(prerequisites); }
 
     public void setTitle(String title) { this.title = title; }
     public void setDepartment(String department) { this.department = department; }
     public void setCredits(int credits) {
         if (credits <= 0) {
-            throw new IllegalArgumentException("credits pozitif olmalı");
+            throw new IllegalArgumentException("credits must be positive");
         }
         this.credits = credits;
     }
@@ -69,5 +91,5 @@ public class Course {
     public int hashCode() { return Objects.hash(courseCode); }
 
     @Override
-    public String toString() { return courseCode + " - " + title + " (" + credits + " kredi)"; }
+    public String toString() { return courseCode + " - " + title + " (" + credits + " credits)"; }
 }

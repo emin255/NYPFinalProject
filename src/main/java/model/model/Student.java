@@ -1,10 +1,13 @@
-package model;
+package model.model;
+
+import model.Enrollment;
+import model.Transcript;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <isim>, <tarih> — <review sonrası ne değişti>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 public class Student extends User {
     private final Transcript completedCourses;
     private final ArrayList<Enrollment> currentEnrollments;
@@ -23,10 +26,10 @@ public class Student extends User {
 
     public List<Enrollment> getCurrentEnrollments() { return Collections.unmodifiableList(currentEnrollments); }
 
-    // Bu iki metot yalnızca EnrollmentManager tarafından, Section tarafıyla birlikte çağrılmalı.
+    // These two methods must only be called by EnrollmentManager, together with the Section side.
     public void addEnrollment(Enrollment enrollment) {
         if (enrollment == null) {
-            throw new IllegalArgumentException("enrollment boş olamaz");
+            throw new IllegalArgumentException("enrollment cannot be null or blank");
         }
         currentEnrollments.add(enrollment);
     }
