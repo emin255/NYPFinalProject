@@ -1,4 +1,4 @@
-package model.model;
+package model;
 
 import java.time.LocalTime;
 import java.util.Objects;

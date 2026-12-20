@@ -1,8 +1,4 @@
-package model.model;
-
-import model.Classroom;
-import model.Student;
-import model.TimeSlot;
+package model;
 
 import java.util.ArrayList;
 import java.util.Collections;

@@ -1,7 +1,4 @@
-package model.model;
-
-import model.Enrollment;
-import model.Transcript;
+package model;
 
 import java.util.ArrayList;
 import java.util.Collections;
