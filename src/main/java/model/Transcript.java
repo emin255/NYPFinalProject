@@ -6,29 +6,27 @@ import java.util.List;
 
 // AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 public class Transcript {
-    // Order matters: if a course is repeated, the later entry can be treated as the "latest grade".
-    // TODO (decision pending): is "latest grade" determined by list order? (Arda / GpaCalculator)
+    // Holds at most one entry per course. Previous grades of a repeated course are not kept.
+    // GPA is not stored here; it is computed on demand by GpaCalculator.
     private final ArrayList<CWG> courses;
-    private double gpa;
 
     public Transcript() {
         this.courses = new ArrayList<>();
     }
 
+    /** Adds the grade, or replaces the old grade if this course is already in the transcript (repeated course). */
     public void addCourse(CWG cwg) {
         if (cwg == null) {
-            throw new IllegalArgumentException("cwg cannot be null or blank");
+            throw new IllegalArgumentException("cwg cannot be null");
+        }
+        for (int i = 0; i < courses.size(); i++) {
+            if (courses.get(i).getCourse().equals(cwg.getCourse())) {
+                courses.set(i, cwg);
+                return;
+            }
         }
         courses.add(cwg);
     }
 
     public List<CWG> getCourses() { return Collections.unmodifiableList(courses); }
-
-    public double getGpa() { return gpa; }
-
-    // TODO (decision pending): GPA exists both here and in GpaCalculator. Which one computes it?
-    // For now this method does not compute anything; it will be filled in or removed once decided.
-    public void setGPA(ArrayList<CWG> cwgs) {
-        throw new UnsupportedOperationException("Where GPA is computed is not decided yet");
-    }
 }

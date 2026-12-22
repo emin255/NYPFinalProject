@@ -34,7 +34,7 @@ public class Enrollment {
 
     public void setStatus(STATUS status) {
         if (status == null) {
-            throw new IllegalArgumentException("status cannot be null or blank");
+            throw new IllegalArgumentException("status cannot be null");
         }
         this.status = status;
     }

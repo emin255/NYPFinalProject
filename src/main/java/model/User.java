@@ -1,5 +1,6 @@
 package model;
 
+import java.time.LocalDate;
 import java.util.Objects;
 
 // AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
@@ -7,28 +8,41 @@ public abstract class User {
     private final String id;
     private String name;
     private String surname;
-    // TODO (decision pending): is year the entry year or the current class year? Is it meaningful for Instructor?
-    // Kept in User because that is where the UML puts it.
-    private short year;
+    // Year the user entered the university (student) or started working there (instructor).
+    private short entryYear;
 
-    protected User(String id, String name, String surname, short year) {
+    /** Month the academic year starts in (September). */
+    private static final int ACADEMIC_YEAR_START_MONTH = 9;
+
+    protected User(String id, String name, String surname, short entryYear) {
         if (id == null || id.isBlank()) {
             throw new IllegalArgumentException("id cannot be null or blank");
         }
         this.id = id;
         this.name = name;
         this.surname = surname;
-        this.year = year;
+        this.entryYear = entryYear;
     }
 
     public String getId() { return id; }
     public String getName() { return name; }
     public String getSurname() { return surname; }
-    public short getYear() { return year; }
+    public short getEntryYear() { return entryYear; }
+
+    /**
+     * Which academic year the user is in on the given date: 1 = first year.
+     * The academic year starts in September, so in Mar 2027 a student who entered in 2025 is still in year 2.
+     * For a student this is the class year; for an instructor, the number of years at the university.
+     */
+    public int getYearAt(LocalDate date) {
+        int academicStartYear = (date.getMonthValue() >= ACADEMIC_YEAR_START_MONTH)
+                ? date.getYear() : date.getYear() - 1;
+        return academicStartYear - entryYear + 1;
+    }
 
     public void setName(String name) { this.name = name; }
     public void setSurname(String surname) { this.surname = surname; }
-    public void setYear(short year) { this.year = year; }
+    public void setEntryYear(short entryYear) { this.entryYear = entryYear; }
 
     @Override
     public boolean equals(Object o) {

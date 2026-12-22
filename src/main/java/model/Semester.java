@@ -33,8 +33,28 @@ public class Semester {
         }
     }
 
-    // TODO (decision pending): is registration opened by dates, by an admin button, or both?
-    // A method like isRegistrationOpen(...) will be added here once decided.
+    /** Registration is open on the given date if it falls within [enrollStartDate, enrollEndDate]. */
+    public boolean isRegistrationOpen(LocalDate date) {
+        return !date.isBefore(enrollStartDate) && !date.isAfter(enrollEndDate);
+    }
+
+    /** Admin "open registration" button: opens from today until the given end date. */
+    public void openRegistration(LocalDate today, LocalDate until) {
+        if (until == null || until.isBefore(today)) {
+            throw new IllegalArgumentException("Registration end date cannot be before today");
+        }
+        this.enrollStartDate = today;
+        this.enrollEndDate = until;
+    }
+
+    /** Admin "close registration" button: registration ends yesterday, so it is closed from today on. */
+    public void closeRegistration(LocalDate today) {
+        LocalDate yesterday = today.minusDays(1);
+        this.enrollEndDate = yesterday;
+        if (enrollStartDate.isAfter(yesterday)) {
+            this.enrollStartDate = yesterday;
+        }
+    }
 
     public String getName() { return name; }
     public LocalDate getStartDate() { return startDate; }

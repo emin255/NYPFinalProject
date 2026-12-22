@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
+import java.util.concurrent.locks.ReentrantLock;
 
 // AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 public class Section {
@@ -16,6 +17,9 @@ public class Section {
     private final ArrayList<TimeSlot> timeSlots;
     private Classroom classroom;
     private final ArrayList<Student> students;
+    // Per-section lock. EnrollmentManager takes it around "check quota + addStudent".
+    // Lock order rule: a thread may take this lock only AFTER the student's operationLock, never before.
+    private final ReentrantLock lock = new ReentrantLock();
 
     public Section(String sectionId, Course course, String instructorName, int quota,
                    ArrayList<TimeSlot> timeSlots, Classroom classroom) {
@@ -23,7 +27,7 @@ public class Section {
             throw new IllegalArgumentException("sectionId cannot be null or blank");
         }
         if (course == null) {
-            throw new IllegalArgumentException("course cannot be null or blank");
+            throw new IllegalArgumentException("course cannot be null");
         }
         if (quota <= 0) {
             throw new IllegalArgumentException("quota must be positive");
@@ -39,12 +43,13 @@ public class Section {
     }
 
     // ---- Enrollment counter and student list: always updated together ----
-    // TODO (decision pending, Emin): locking scheme. These methods are NOT thread-safe yet.
+    // These methods do NOT lock by themselves. The caller (EnrollmentManager) holds getLock() in synchronized mode.
+    // In the simulation's unsynchronized mode they are called without the lock on purpose, to show the race.
     // Quota check is intentionally not here; per the UML decision it belongs to EnrollmentManager.
 
     public void addStudent(Student student) {
         if (student == null) {
-            throw new IllegalArgumentException("student cannot be null or blank");
+            throw new IllegalArgumentException("student cannot be null");
         }
         students.add(student);
         enrolledCount++;
@@ -59,6 +64,7 @@ public class Section {
     }
 
     // ---- Getter'lar ----
+    public ReentrantLock getLock() { return lock; }
     public String getSectionId() { return sectionId; }
     public Course getCourse() { return course; }
     public String getInstructorName() { return instructorName; }
@@ -71,7 +77,7 @@ public class Section {
     // ---- Fields editable by admin ----
     public void setCourse(Course course) {
         if (course == null) {
-            throw new IllegalArgumentException("course cannot be null or blank");
+            throw new IllegalArgumentException("course cannot be null");
         }
         this.course = course;
     }
@@ -86,12 +92,25 @@ public class Section {
         }
     }
 
-    // TODO (decision pending): what happens if quota is set below the current enrolledCount?
+    /**
+     * Rejects a quota lower than the current enrolledCount instead of dropping students,
+     * because there is no fair rule for choosing whom to drop.
+     * Takes the section lock so that no enrollment can slip in between the check and the update.
+     */
     public void setQuota(int quota) {
         if (quota <= 0) {
             throw new IllegalArgumentException("quota must be positive");
         }
-        this.quota = quota;
+        lock.lock();
+        try {
+            if (quota < enrolledCount) {
+                throw new IllegalStateException("New quota (" + quota + ") is below the current enrolled count ("
+                        + enrolledCount + ") of section " + sectionId);
+            }
+            this.quota = quota;
+        } finally {
+            lock.unlock();
+        }
     }
 
     @Override
