@@ -1,5 +1,6 @@
 package model;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -20,6 +21,8 @@ public class Section {
     // Per-section lock. EnrollmentManager takes it around "check quota + addStudent".
     // Lock order rule: a thread may take this lock only AFTER the student's operationLock, never before.
     private final ReentrantLock lock = new ReentrantLock();
+    // FIFO waitlist of WAITLISTED enrollments. Only touched while holding the section lock.
+    private final ArrayDeque<Enrollment> waitlist = new ArrayDeque<>();
 
     public Section(String sectionId, Course course, String instructorName, int quota,
                    ArrayList<TimeSlot> timeSlots, Classroom classroom) {
@@ -63,7 +66,26 @@ public class Section {
         return removed;
     }
 
-    // ---- Getter'lar ----
+    // ---- Waitlist (caller must hold getLock()) ----
+    public void addToWaitlist(Enrollment enrollment) {
+        if (enrollment == null) {
+            throw new IllegalArgumentException("enrollment cannot be null");
+        }
+        waitlist.addLast(enrollment);
+    }
+
+    /** Removes and returns the first waiting enrollment, or null if the waitlist is empty. */
+    public Enrollment pollWaitlist() { return waitlist.pollFirst(); }
+
+    /** Puts an enrollment back at the head (used when a promotion could not finish). */
+    public void returnToWaitlistHead(Enrollment enrollment) { waitlist.addFirst(enrollment); }
+
+    public boolean removeFromWaitlist(Enrollment enrollment) { return waitlist.remove(enrollment); }
+
+    /** Snapshot copy, safe to show in the GUI. */
+    public List<Enrollment> getWaitlist() { return new ArrayList<>(waitlist); }
+
+    // ---- Getters ----
     public ReentrantLock getLock() { return lock; }
     public String getSectionId() { return sectionId; }
     public Course getCourse() { return course; }
