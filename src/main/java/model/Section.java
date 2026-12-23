@@ -11,7 +11,7 @@ import java.util.concurrent.locks.ReentrantLock;
 public class Section {
     private final String sectionId;
     private Course course;
-    private String instructorName;
+    private String instructorId;
     private int quota;
     // enrolledCount and students always change together; no setter, so they cannot be changed separately.
     private int enrolledCount;
@@ -24,7 +24,7 @@ public class Section {
     // FIFO waitlist of WAITLISTED enrollments. Only touched while holding the section lock.
     private final ArrayDeque<Enrollment> waitlist = new ArrayDeque<>();
 
-    public Section(String sectionId, Course course, String instructorName, int quota,
+    public Section(String sectionId, Course course, String instructorId, int quota,
                    ArrayList<TimeSlot> timeSlots, Classroom classroom) {
         if (sectionId == null || sectionId.isBlank()) {
             throw new IllegalArgumentException("sectionId cannot be null or blank");
@@ -37,7 +37,7 @@ public class Section {
         }
         this.sectionId = sectionId;
         this.course = course;
-        this.instructorName = instructorName;
+        this.instructorId = instructorId;
         this.quota = quota;
         this.enrolledCount = 0;
         this.timeSlots = (timeSlots == null) ? new ArrayList<>() : new ArrayList<>(timeSlots);
@@ -89,7 +89,7 @@ public class Section {
     public ReentrantLock getLock() { return lock; }
     public String getSectionId() { return sectionId; }
     public Course getCourse() { return course; }
-    public String getInstructorName() { return instructorName; }
+    public String getInstructorId() { return instructorId; }
     public int getQuota() { return quota; }
     public int getEnrolledCount() { return enrolledCount; }
     public Classroom getClassroom() { return classroom; }
@@ -104,7 +104,7 @@ public class Section {
         this.course = course;
     }
 
-    public void setInstructorName(String instructorName) { this.instructorName = instructorName; }
+    public void setInstructorId(String instructorId) { this.instructorId = instructorId; }
     public void setClassroom(Classroom classroom) { this.classroom = classroom; }
 
     public void setTimeSlots(ArrayList<TimeSlot> timeSlots) {
