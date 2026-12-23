@@ -1,6 +1,6 @@
 package model;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <20.12.2026> — <No revision>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 public enum LetterGrade {
     AA(4.0), BA(3.5), BB(3.0), CB(2.5), CC(2.0), DC(1.5), DD(1.0), FD(0.5), FF(0.0);
 

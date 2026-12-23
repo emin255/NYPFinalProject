@@ -1,0 +1,41 @@
+package service;
+
+import exception.SectionNotFoundException;
+import exception.StudentNotFoundException;
+import model.Section;
+import model.Student;
+
+import java.util.ArrayList;
+
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+/** Shared id -> object lookups for the service classes, so each class does not write its own loop. */
+public final class Lookup {
+
+    private Lookup() {
+        // static helpers only
+    }
+
+    /** @throws SectionNotFoundException if there is no section with this id (or the inputs are null) */
+    public static Section findSection(ArrayList<Section> sections, String sectionId) {
+        if (sections != null && sectionId != null) {
+            for (Section s : sections) {
+                if (s.getSectionId().equals(sectionId)) {
+                    return s;
+                }
+            }
+        }
+        throw new SectionNotFoundException("No section with id " + sectionId);
+    }
+
+    /** @throws StudentNotFoundException if there is no student with this id (or the inputs are null) */
+    public static Student findStudent(ArrayList<Student> students, String studentId) {
+        if (students != null && studentId != null) {
+            for (Student s : students) {
+                if (s.getId().equals(studentId)) {
+                    return s;
+                }
+            }
+        }
+        throw new StudentNotFoundException("No student with id " + studentId);
+    }
+}

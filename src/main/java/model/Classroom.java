@@ -2,7 +2,7 @@ package model;
 
 import java.util.Objects;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <isim>, <tarih> — <review sonrası ne değişti>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 public class Classroom {
     private final String roomId;
     private int capacity;
@@ -10,10 +10,10 @@ public class Classroom {
 
     public Classroom(String roomId, int capacity, String building) {
         if (roomId == null || roomId.isBlank()) {
-            throw new IllegalArgumentException("roomId boş olamaz");
+            throw new IllegalArgumentException("roomId cannot be null or blank");
         }
         if (capacity <= 0) {
-            throw new IllegalArgumentException("capacity pozitif olmalı");
+            throw new IllegalArgumentException("capacity must be positive");
         }
         this.roomId = roomId;
         this.capacity = capacity;
@@ -26,7 +26,7 @@ public class Classroom {
 
     public void setCapacity(int capacity) {
         if (capacity <= 0) {
-            throw new IllegalArgumentException("capacity pozitif olmalı");
+            throw new IllegalArgumentException("capacity must be positive");
         }
         this.capacity = capacity;
     }
@@ -44,5 +44,5 @@ public class Classroom {
     public int hashCode() { return Objects.hash(roomId); }
 
     @Override
-    public String toString() { return roomId + " (" + building + ", kapasite " + capacity + ")"; }
+    public String toString() { return roomId + " (" + building + ", capacity " + capacity + ")"; }
 }

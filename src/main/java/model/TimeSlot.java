@@ -3,7 +3,7 @@ package model;
 import java.time.LocalTime;
 import java.util.Objects;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <isim>, <tarih> — <review sonrası ne değişti>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 public class TimeSlot {
     private final DAY day;
     private final LocalTime startHour;
@@ -11,17 +11,17 @@ public class TimeSlot {
 
     public TimeSlot(DAY day, LocalTime startHour, LocalTime endHour) {
         if (day == null || startHour == null || endHour == null) {
-            throw new IllegalArgumentException("day, startHour, endHour boş olamaz");
+            throw new IllegalArgumentException("day, startHour and endHour cannot be null");
         }
         if (!startHour.isBefore(endHour)) {
-            throw new IllegalArgumentException("startHour, endHour'dan önce olmalı");
+            throw new IllegalArgumentException("startHour must be before endHour");
         }
         this.day = day;
         this.startHour = startHour;
         this.endHour = endHour;
     }
 
-    // Not: çakışma kontrolü UML'e göre TimetableConflictChecker'da; burada bilerek overlaps() yok.
+    // Note: per the UML, overlap checking lives in TimetableConflictChecker; no overlaps() here on purpose.
 
     public DAY getDay() { return day; }
     public LocalTime getStartHour() { return startHour; }

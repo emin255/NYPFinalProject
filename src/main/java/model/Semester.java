@@ -2,7 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <isim>, <tarih> — <review sonrası ne değişti>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 public class Semester {
     private final String name;
     private LocalDate startDate;
@@ -13,7 +13,7 @@ public class Semester {
     public Semester(String name, LocalDate startDate, LocalDate endDate,
                     LocalDate enrollStartDate, LocalDate enrollEndDate) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("Name can't be empty.");
+            throw new IllegalArgumentException("name cannot be null or blank");
         }
         checkOrder(startDate, endDate, "startDate", "endDate");
         checkOrder(enrollStartDate, enrollEndDate, "enrollStartDate", "enrollEndDate");
@@ -26,15 +26,35 @@ public class Semester {
 
     private static void checkOrder(LocalDate from, LocalDate to, String fromName, String toName) {
         if (from == null || to == null) {
-            throw new IllegalArgumentException(fromName + " ve " + toName + " boş olamaz");
+            throw new IllegalArgumentException(fromName + " and " + toName + " cannot be null");
         }
         if (to.isBefore(from)) {
-            throw new IllegalArgumentException(toName + ", " + fromName + "'dan önce olamaz");
+            throw new IllegalArgumentException(toName + " cannot be before " + fromName);
         }
     }
 
-    // TODO karar bekliyor: kayıt tarihe göre mi açılıyor, admin butonuyla mı, ikisi birden mi?
-    // Karar verilince buraya isRegistrationOpen(...) gibi bir metot eklenecek.
+    /** Registration is open on the given date if it falls within [enrollStartDate, enrollEndDate]. */
+    public boolean isRegistrationOpen(LocalDate date) {
+        return !date.isBefore(enrollStartDate) && !date.isAfter(enrollEndDate);
+    }
+
+    /** Admin "open registration" button: opens from today until the given end date. */
+    public void openRegistration(LocalDate today, LocalDate until) {
+        if (until == null || until.isBefore(today)) {
+            throw new IllegalArgumentException("Registration end date cannot be before today");
+        }
+        this.enrollStartDate = today;
+        this.enrollEndDate = until;
+    }
+
+    /** Admin "close registration" button: registration ends yesterday, so it is closed from today on. */
+    public void closeRegistration(LocalDate today) {
+        LocalDate yesterday = today.minusDays(1);
+        this.enrollEndDate = yesterday;
+        if (enrollStartDate.isAfter(yesterday)) {
+            this.enrollStartDate = yesterday;
+        }
+    }
 
     public String getName() { return name; }
     public LocalDate getStartDate() { return startDate; }

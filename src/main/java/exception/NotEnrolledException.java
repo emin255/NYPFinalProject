@@ -1,0 +1,9 @@
+package exception;
+
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+/** Drop was requested for a section the student is not enrolled in. */
+public class NotEnrolledException extends EnrollmentException {
+    public NotEnrolledException(String message) {
+        super(message);
+    }
+}

@@ -1,14 +1,14 @@
 package model;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <isim>, <tarih> — <review sonrası ne değişti>
-/** Student With Grade: hocanın not girişinde kullandığı (öğrenci, not) çifti. */
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+/** Student With Grade: (student, grade) pair used when an instructor enters grades. */
 public class SWG {
     private final String studentId;
     private final LetterGrade grade;
 
     public SWG(String studentId, LetterGrade grade) {
         if (studentId == null || studentId.isBlank() || grade == null) {
-            throw new IllegalArgumentException("studentId ve grade boş olamaz");
+            throw new IllegalArgumentException("studentId and grade cannot be null or blank");
         }
         this.studentId = studentId;
         this.grade = grade;
