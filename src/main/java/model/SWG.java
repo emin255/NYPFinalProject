@@ -1,9 +1,6 @@
 package model;
 
 // AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
-
-import model.LetterGrade;
-
 /** Student With Grade: (student, grade) pair used when an instructor enters grades. */
 public class SWG {
     private final String studentId;

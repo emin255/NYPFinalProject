@@ -1,10 +1,6 @@
 package model;
 
 // AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
-
-import model.Course;
-import model.LetterGrade;
-
 /** Course With Grade: one (course, grade) pair in a transcript. */
 public class CWG {
     private final Course course;

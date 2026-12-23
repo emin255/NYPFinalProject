@@ -14,8 +14,9 @@ public class Course {
     private int credits;
     private final ArrayList<Course> prerequisites;
     private String department;
+    private int year;
 
-    public Course(String courseCode, String title, int credits, String department) {
+    public Course(String courseCode, String title, int credits, String department,int year) {
         if (courseCode == null || courseCode.isBlank()) {
             throw new IllegalArgumentException("courseCode cannot be null or blank");
         }
@@ -23,6 +24,11 @@ public class Course {
             throw new IllegalArgumentException("credits must be positive");
         }
         this.courseCode = courseCode;
+        if (year < 1) {
+            throw new IllegalArgumentException("year must be at least 1");
+        }
+
+        this.year = year;
         this.title = title;
         this.credits = credits;
         this.department = department;
@@ -64,6 +70,7 @@ public class Course {
     }
 
     public String getCourseCode() { return courseCode; }
+    public int getYear() { return year; }
     public String getTitle() { return title; }
     public int getCredits() { return credits; }
     public String getDepartment() { return department; }
@@ -78,6 +85,13 @@ public class Course {
             throw new IllegalArgumentException("credits must be positive");
         }
         this.credits = credits;
+    }
+
+    public void setYear(int year) {
+        if (year < 1) {
+            throw new IllegalArgumentException("year must be at least 1");
+        }
+        this.year = year;
     }
 
     @Override
