@@ -15,7 +15,7 @@ import java.util.List;
  * (sorted by student number). Number and name are read-only; only the letter grade can be chosen.
  * Rows left empty are not graded, so grades can be entered in several sittings.
  */
-public class GradeEntryPanel extends JPanel {
+public class GradeEntryPanel extends JPanel implements Refreshable {
     private static final String NO_GRADE = "-";
 
     private final AppContext ctx;
@@ -54,6 +54,11 @@ public class GradeEntryPanel extends JPanel {
         add(new JScrollPane(table), BorderLayout.CENTER);
         add(bottom, BorderLayout.SOUTH);
 
+        reloadSections();
+    }
+
+    @Override
+    public void refresh() {
         reloadSections();
     }
 

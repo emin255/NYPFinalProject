@@ -74,7 +74,7 @@ public final class SampleData {
 
     private static Section section(DataStore s, String id, Course c, Instructor in, int quota, Classroom room,
                                    TimeSlot... slots) {
-        Section sec = new Section(id, c, in.getName() + " " + in.getSurname(), quota,
+        Section sec = new Section(id, c, in.getId(), quota,
                 new ArrayList<>(List.of(slots)), room);
         in.addGivenSection(sec);
         s.getSections().add(sec);

@@ -60,16 +60,16 @@ public class MainFrame extends JFrame {
     }
 
     private void buildStudentMenu() {
-        addPage("My courses", new PlaceholderPanel("My courses", "Current enrollments (ACTIVE and WAITLISTED)."));
+        addPage("My courses", new MyCoursesPanel(ctx));
         addPage("Course registration", new PlaceholderPanel("Course registration",
                 "Search sections by course code, instructor, day; enroll / drop / join waitlist. (Arda)"));
         addPage("My timetable", new PlaceholderPanel("My timetable",
                 "Weekly grid of active enrollments, conflicts highlighted. (Arda)"));
-        addPage("Transcript", new PlaceholderPanel("Transcript", "Completed courses with grades and GPA."));
+        addPage("Transcript", new TranscriptPanel(ctx));
     }
 
     private void buildInstructorMenu() {
-        addPage("My sections", new PlaceholderPanel("My sections", "Sections this instructor teaches."));
+        addPage("My sections", new MySectionsPanel(ctx));
         addPage("Grade entry", new GradeEntryPanel(ctx));
     }
 
@@ -85,6 +85,9 @@ public class MainFrame extends JFrame {
         content.add(page, name);
         JButton b = menuButtonStyle(new JButton(name));
         b.addActionListener(e -> {
+            if (page instanceof Refreshable r) {
+                r.refresh();   // data may have changed on another screen
+            }
             cards.show(content, name);
             for (JButton other : menuButtons.values()) {
                 other.setFont(other.getFont().deriveFont(Font.PLAIN));
