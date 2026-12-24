@@ -27,7 +27,7 @@ import java.util.concurrent.locks.ReentrantReadWriteLock;
  * Files and columns (first line is a header):
  *   classrooms.csv  : roomId,capacity,building
  *   courses.csv     : courseCode,title,credits,department,year,prerequisiteCodes(; separated)
- *   sections.csv    : sectionId,courseCode,instructorName,quota,roomId,timeSlots(DAY HH:MM-HH:MM; separated)
+ *   sections.csv    : sectionId,courseCode,instructorId,quota,roomId,timeSlots(DAY HH:MM-HH:MM; separated)
  *   students.csv    : id,name,surname,entryYear,department
  *   transcripts.csv : studentId,courseCode,grade
  *   instructors.csv : id,name,surname,entryYear,sectionIds(; separated)
@@ -120,7 +120,7 @@ public class FileStorage {
     }
 
     private static List<String> sectionLines(DataStore s) {
-        List<String> out = header("sectionId", "courseCode", "instructorName", "quota", "roomId", "timeSlots");
+        List<String> out = header("sectionId", "courseCode", "instructorId", "quota", "roomId", "timeSlots");
         for (Section sec : s.getSections()) {
             List<String> slots = new ArrayList<>();
             for (TimeSlot t : sec.getTimeSlots()) {
@@ -233,85 +233,123 @@ public class FileStorage {
             Map<String, Student> students = new HashMap<>();
 
             for (Row r : read("classrooms.csv")) {
-                Classroom c = new Classroom(r.get(0), r.getInt(1), r.get(2));
-                rooms.put(c.getRoomId(), c);
-                store.getClassrooms().add(c);
+                inRow(r, () -> {
+                    Classroom c = new Classroom(r.get(0), r.getInt(1), r.get(2));
+                    rooms.put(c.getRoomId(), c);
+                    store.getClassrooms().add(c);
+                });
             }
 
             // courses: first create all, then link prerequisites (a prerequisite may appear later in the file)
             List<Row> courseRows = read("courses.csv");
             for (Row r : courseRows) {
-                Course c = new Course(r.get(0), r.get(1), r.getInt(2), r.get(3), r.getInt(4));
-                courses.put(c.getCourseCode(), c);
-                store.getCourses().add(c);
+                inRow(r, () -> {
+                    Course c = new Course(r.get(0), r.get(1), r.getInt(2), r.get(3), r.getInt(4));
+                    courses.put(c.getCourseCode(), c);
+                    store.getCourses().add(c);
+                });
             }
             for (Row r : courseRows) {
-                Course c = courses.get(r.get(0));
-                for (String code : splitList(r.get(5))) {
-                    c.addPrerequisite(r.require(courses, code, "course"));
-                }
+                inRow(r, () -> {
+                    Course c = courses.get(r.get(0));
+                    for (String code : splitList(r.get(5))) {
+                        c.addPrerequisite(r.require(courses, code, "course"));
+                    }
+                });
             }
 
             for (Row r : read("sections.csv")) {
-                Course course = r.require(courses, r.get(1), "course");
-                Classroom room = r.get(4).isEmpty() ? null : r.require(rooms, r.get(4), "classroom");
-                ArrayList<TimeSlot> slots = new ArrayList<>();
-                for (String slot : splitList(r.get(5))) {
-                    slots.add(r.parseTimeSlot(slot));
-                }
-                Section sec = new Section(r.get(0), course, r.get(2), r.getInt(3), slots, room);
-                sections.put(sec.getSectionId(), sec);
-                store.getSections().add(sec);
+                inRow(r, () -> {
+                    Course course = r.require(courses, r.get(1), "course");
+                    Classroom room = r.get(4).isEmpty() ? null : r.require(rooms, r.get(4), "classroom");
+                    ArrayList<TimeSlot> slots = new ArrayList<>();
+                    for (String slot : splitList(r.get(5))) {
+                        slots.add(r.parseTimeSlot(slot));
+                    }
+                    Section sec = new Section(r.get(0), course, r.get(2), r.getInt(3), slots, room);
+                    sections.put(sec.getSectionId(), sec);
+                    store.getSections().add(sec);
+                });
             }
 
             for (Row r : read("students.csv")) {
-                Student st = new Student(r.get(0), r.get(1), r.get(2), (short) r.getInt(3), r.get(4));
-                students.put(st.getId(), st);
-                store.getStudents().add(st);
+                inRow(r, () -> {
+                    Student st = new Student(r.get(0), r.get(1), r.get(2), (short) r.getInt(3), r.get(4));
+                    students.put(st.getId(), st);
+                    store.getStudents().add(st);
+                });
             }
 
             for (Row r : read("transcripts.csv")) {
-                Student st = r.require(students, r.get(0), "student");
-                Course c = r.require(courses, r.get(1), "course");
-                st.getCompletedCourses().addCourse(new CWG(c, r.getEnum(LetterGrade.class, 2)));
+                inRow(r, () -> {
+                    Student st = r.require(students, r.get(0), "student");
+                    Course c = r.require(courses, r.get(1), "course");
+                    st.getCompletedCourses().addCourse(new CWG(c, r.getEnum(LetterGrade.class, 2)));
+                });
             }
 
             for (Row r : read("instructors.csv")) {
-                Instructor in = new Instructor(r.get(0), r.get(1), r.get(2), (short) r.getInt(3));
-                for (String id : splitList(r.get(4))) {
-                    in.addGivenSection(r.require(sections, id, "section"));
-                }
-                store.getInstructors().add(in);
+                inRow(r, () -> {
+                    Instructor in = new Instructor(r.get(0), r.get(1), r.get(2), (short) r.getInt(3));
+                    for (String id : splitList(r.get(4))) {
+                        in.addGivenSection(r.require(sections, id, "section"));
+                    }
+                    store.getInstructors().add(in);
+                });
             }
 
             for (Row r : read("enrollments.csv")) {
-                Student st = r.require(students, r.get(1), "student");
-                Section sec = r.require(sections, r.get(2), "section");
-                STATUS status = r.getEnum(STATUS.class, 4);
-                Enrollment e = new Enrollment(r.get(0), st, sec, LocalDate.parse(r.get(3)), status);
-                if (status == STATUS.ACTIVE) {
-                    sec.addStudent(st);
-                } else if (status == STATUS.WAITLISTED) {
-                    sec.addToWaitlist(e);   // single-threaded load, no lock needed; file order = FIFO order
-                } else {
-                    continue;               // DROPPED rows are never written; ignore if hand-edited in
-                }
-                st.addEnrollment(e);
+                inRow(r, () -> {
+                    Student st = r.require(students, r.get(1), "student");
+                    Section sec = r.require(sections, r.get(2), "section");
+                    STATUS status = r.getEnum(STATUS.class, 4);
+                    Enrollment e = new Enrollment(r.get(0), st, sec, r.getDate(3), status);
+                    if (status == STATUS.ACTIVE) {
+                        sec.addStudent(st);
+                    } else if (status == STATUS.WAITLISTED) {
+                        sec.addToWaitlist(e);   // single-threaded load, no lock needed; file order = FIFO order
+                    } else {
+                        return;                 // DROPPED rows are never written; ignore if hand-edited in
+                    }
+                    st.addEnrollment(e);
+                });
             }
 
             List<Row> semRows = read("semester.csv");
             if (!semRows.isEmpty()) {
                 Row r = semRows.get(0);
-                store.setSemester(new Semester(r.get(0), LocalDate.parse(r.get(1)), LocalDate.parse(r.get(2)),
-                        LocalDate.parse(r.get(3)), LocalDate.parse(r.get(4))));
+                inRow(r, () -> store.setSemester(new Semester(r.get(0), r.getDate(1), r.getDate(2),
+                        r.getDate(3), r.getDate(4))));
             }
 
             for (Row r : read("users.csv")) {
-                store.getAccounts().add(new UserAccount(r.get(0), r.get(1), r.getEnum(Role.class, 2)));
+                inRow(r, () -> store.getAccounts().add(new UserAccount(r.get(0), r.get(1), r.getEnum(Role.class, 2))));
             }
             return store;
         } finally {
             rwLock.readLock().unlock();
+        }
+    }
+
+    /** Work done for one row; may throw IOException (bad column) or a model validation exception. */
+    @FunctionalInterface
+    private interface RowWork {
+        void run() throws IOException;
+    }
+
+    /**
+     * Runs the work for one row. Model classes reject bad data with IllegalArgumentException /
+     * IllegalStateException (e.g. negative credits, a prerequisite cycle). Those are turned into an
+     * IOException naming the file and line, like every other load error. (Before, they escaped as
+     * IllegalArgumentException without file or line - found by FileStorageTest.)
+     */
+    private static void inRow(Row r, RowWork work) throws IOException {
+        try {
+            work.run();
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            IOException io = r.error(e.getMessage());
+            io.initCause(e);
+            throw io;
         }
     }
 
@@ -321,12 +359,14 @@ public class FileStorage {
         if (!Files.exists(file)) {
             return rows;
         }
-        List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
-        for (int i = 1; i < lines.size(); i++) {           // line 0 is the header
-            if (lines.get(i).isBlank()) {
-                continue;
+        String content = Files.readString(file, StandardCharsets.UTF_8);
+        List<CsvUtil.Record> records = CsvUtil.parseRecords(content);
+        for (int i = 1; i < records.size(); i++) {         // record 0 is the header
+            CsvUtil.Record r = records.get(i);
+            if (r.fields.size() == 1 && r.fields.get(0).isBlank()) {
+                continue;                                   // empty line
             }
-            rows.add(new Row(fileName, i + 1, CsvUtil.parseLine(lines.get(i))));
+            rows.add(new Row(fileName, r.startLine, r.fields));
         }
         return rows;
     }
@@ -368,6 +408,14 @@ public class FileStorage {
                 return Integer.parseInt(get(i).trim());
             } catch (NumberFormatException e) {
                 throw error("not a number: '" + get(i) + "'");
+            }
+        }
+
+        LocalDate getDate(int i) throws IOException {
+            try {
+                return LocalDate.parse(get(i).trim());
+            } catch (java.time.format.DateTimeParseException e) {
+                throw error("not a date (expected YYYY-MM-DD): '" + get(i) + "'");
             }
         }
 
