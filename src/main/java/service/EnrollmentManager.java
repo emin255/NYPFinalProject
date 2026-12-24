@@ -58,7 +58,7 @@ public class EnrollmentManager {
             if (!prerequisiteChecker.isStudentCompatibleforSection(studentId, students, sections, sectionId)) {
                 throw new PrerequisiteNotMetException("Student " + studentId + " cannot take " + sectionId);
             }
-            if (conflictChecker.isStudentSectionOverlaps(student, studentId, sectionId, sections)) {
+            if (conflictChecker.isStudentSectionOverlaps(students, studentId, sectionId, sections)) {
                 throw new TimetableConflictException(sectionId + " overlaps with a current section of " + studentId);
             }
 
@@ -148,7 +148,7 @@ public class EnrollmentManager {
             if (!prerequisiteChecker.isStudentCompatibleforSection(studentId, students, sections, sectionId)) {
                 throw new PrerequisiteNotMetException("Student " + studentId + " cannot take " + sectionId);
             }
-            if (conflictChecker.isStudentSectionOverlaps(student, studentId, sectionId, sections)) {
+            if (conflictChecker.isStudentSectionOverlaps(students, studentId, sectionId, sections)) {
                 throw new TimetableConflictException(sectionId + " overlaps with a current section of " + studentId);
             }
             Enrollment enrollment = new Enrollment("E-" + UUID.randomUUID(), student, section,
@@ -200,7 +200,7 @@ public class EnrollmentManager {
                 }
                 boolean eligible = prerequisiteChecker.isStudentCompatibleforSection(
                         student.getId(), students, sections, sectionId)
-                        && !conflictChecker.isStudentSectionOverlaps(student, student.getId(), sectionId, sections);
+                        && !conflictChecker.isStudentSectionOverlaps(students, student.getId(), sectionId, sections);
                 if (!eligible) {
                     candidate.setStatus(STATUS.DROPPED);
                     student.removeEnrollment(candidate);
@@ -240,7 +240,7 @@ public class EnrollmentManager {
             String waitSectionId = e.getSection().getSectionId();
             boolean stillPossible = prerequisiteChecker.isStudentCompatibleforSection(
                     student.getId(), students, sections, waitSectionId)
-                    && !conflictChecker.isStudentSectionOverlaps(student, student.getId(), waitSectionId, sections);
+                    && !conflictChecker.isStudentSectionOverlaps(students, student.getId(), waitSectionId, sections);
             if (stillPossible) {
                 continue;
             }
