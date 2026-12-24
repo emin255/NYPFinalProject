@@ -40,7 +40,7 @@ public final class Lookup {
         throw new StudentNotFoundException("No student with id " + studentId);
     }
 
-    // AI: Gemini — reviewed by <name>, <date> — <what was changed after review>
+    // AI: Gemini Neon — reviewed by <name>, <date> — <what was changed after review>
     /** @throws InstructorNotFoundException if there is no instructor with this id (or the inputs are null) */
     public static Instructor findInstructor(ArrayList<Instructor> instructors, String instructorId) {
         if (instructors != null && instructorId != null) {

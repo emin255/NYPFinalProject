@@ -127,7 +127,7 @@ public class FileStorage {
                 slots.add(t.getDay() + " " + t.getStartHour() + "-" + t.getEndHour());
             }
             String roomId = (sec.getClassroom() == null) ? "" : sec.getClassroom().getRoomId();
-            out.add(CsvUtil.toLine(sec.getSectionId(), sec.getCourse().getCourseCode(), sec.getInstructorName(),
+            out.add(CsvUtil.toLine(sec.getSectionId(), sec.getCourse().getCourseCode(), sec.getInstructorId(),
                     String.valueOf(sec.getQuota()), roomId, String.join(LIST_SEP, slots)));
         }
         return out;

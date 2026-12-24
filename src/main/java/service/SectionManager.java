@@ -11,11 +11,11 @@ import model.TimeSlot;
 
 import java.util.ArrayList;
 
-// AI: Gemini — reviewed by <name>, <date> — <what was changed after review>
+// AI: Gemini Neon — reviewed by <name>, <date> — <what was changed after review>
 public class SectionManager {
 
     public Section createSection(String sectionId, Course course, String instructorId,
-                                 int quota, ArrayList<TimeSlot> timeSlots, Classroom classroom) {
+                                 int quota, ArrayList<TimeSlot> timeSlots) {
         if (sectionId == null || sectionId.isBlank()) {
             throw new IllegalArgumentException("sectionId cannot be null or blank");
         }
@@ -36,12 +36,9 @@ public class SectionManager {
                 throw new IllegalArgumentException("timeSlots cannot contain null");
             }
         }
-        if (classroom != null && quota > classroom.getCapacity()) {
-            throw new IllegalArgumentException("quota (" + quota
-                    + ") cannot exceed classroom capacity (" + classroom.getCapacity() + ")");
-        }
 
-        return new Section(sectionId, course, instructorId, quota, timeSlots, classroom);
+
+        return new Section(sectionId, course, instructorId, quota, timeSlots, null);
     }
 
     public void updateSection(ArrayList<Section> sections, String sectionId, Course course,

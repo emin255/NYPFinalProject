@@ -8,7 +8,7 @@ import model.Transcript;
 
 import java.util.ArrayList;
 
-// AI: Gemini — reviewed by <name>, <date> — <what was changed after review>
+// AI: Gemini Neon — reviewed by <name>, <date> — <what was changed after review>
 public class GpaCalculator {
 
     public double calculateGPA(Transcript transcript) {

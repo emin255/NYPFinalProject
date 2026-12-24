@@ -9,7 +9,7 @@ import model.TimeSlot;
 
 import java.util.ArrayList;
 
-// AI: Gemini — reviewed by <name>, <date> — <what was changed after review>
+// AI: Gemini Neon — reviewed by <name>, <date> — <what was changed after review>
 public class TimetableConflictChecker {
 
     public boolean isStudentSectionOverlaps(ArrayList<Student> students, String studentId,
