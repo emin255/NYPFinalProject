@@ -1,10 +1,52 @@
 package service;
 
-import model.Student;
+import exception.NullCourseListException;
+import exception.NullTranscriptException;
+import model.CWG;
+import model.Course;
 import model.Transcript;
 
+import java.util.ArrayList;
+
+// AI: Gemini — reviewed by <name>, <date> — <what was changed after review>
 public class GpaCalculator {
-    public double calculateGPA(Transcript t){
-        return 0;
+
+    public double calculateGPA(Transcript transcript) {
+        if (transcript == null) {
+            throw new NullTranscriptException("Transcript cannot be null");
+        }
+
+        double weightedSum = 0.0;
+        int totalCredits = 0;
+
+        for (CWG cwg : transcript.getCourses()) {
+            if (cwg == null) {
+                continue;
+            }
+            int credits = cwg.getCourse().getCredits();
+            weightedSum += credits * cwg.getGrade().getCoefficient();
+            totalCredits += credits;
+        }
+
+        if (totalCredits == 0) {
+            return 0.0;
+        }
+
+        return weightedSum / totalCredits;
+    }
+
+    public int totalCredit(ArrayList<Course> courses) {
+        if (courses == null) {
+            throw new NullCourseListException("Course list cannot be null");
+        }
+
+        int total = 0;
+        for (Course course : courses) {
+            if (course == null) {
+                continue;
+            }
+            total += course.getCredits();
+        }
+        return total;
     }
 }

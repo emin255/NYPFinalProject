@@ -4,7 +4,8 @@ import exception.SectionNotFoundException;
 import exception.StudentNotFoundException;
 import model.Section;
 import model.Student;
-
+import exception.InstructorNotFoundException;
+import model.Instructor;
 import java.util.ArrayList;
 
 // AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
@@ -37,5 +38,18 @@ public final class Lookup {
             }
         }
         throw new StudentNotFoundException("No student with id " + studentId);
+    }
+
+    // AI: Gemini — reviewed by <name>, <date> — <what was changed after review>
+    /** @throws InstructorNotFoundException if there is no instructor with this id (or the inputs are null) */
+    public static Instructor findInstructor(ArrayList<Instructor> instructors, String instructorId) {
+        if (instructors != null && instructorId != null) {
+            for (Instructor i : instructors) {
+                if (i.getId().equals(instructorId)) {
+                    return i;
+                }
+            }
+        }
+        throw new InstructorNotFoundException("No instructor with id " + instructorId);
     }
 }
