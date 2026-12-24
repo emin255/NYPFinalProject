@@ -19,7 +19,7 @@ public class PrerequisiteChecker {
         if(section.getCourse().getYear()>student.getYearAt(date)+1)
             return false;
 
-        if(totalCredit(student)+section.getCourse().getCredits()>MAX_CREDIT)
+        if(activeCredits(student)+section.getCourse().getCredits()>MAX_CREDIT)
             return false;
 
         return hasCompletedPrerequisites(completedCourses,section.getCourse(),gpaCalc.calculateGPA(student.getCompletedCourses()));
@@ -36,7 +36,7 @@ public class PrerequisiteChecker {
         return true;
     }
 
-    private int totalCredit(Student s){
+    private int activeCredits(Student s){
         int totalCredit = 0;
         for (Enrollment e : s.getCurrentEnrollments()){
             if(e.getStatus() == STATUS.ACTIVE){
