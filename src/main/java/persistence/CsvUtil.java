@@ -34,21 +34,44 @@ final class CsvUtil {
         return field;
     }
 
-    static List<String> parseLine(String line) {
+    /** One parsed record and the file line it started on (for error messages). */
+    static final class Record {
+        final int startLine;
+        final List<String> fields;
+
+        Record(int startLine, List<String> fields) {
+            this.startLine = startLine;
+            this.fields = fields;
+        }
+    }
+
+    /**
+     * Splits a whole file into records. A line break inside a quoted field belongs to the field;
+     * only a line break outside quotes ends a record. (Reading the file line by line broke such fields.)
+     * Handles both \n and \r\n line endings.
+     */
+    static List<Record> parseRecords(String content) {
+        List<Record> records = new ArrayList<>();
         List<String> fields = new ArrayList<>();
         StringBuilder current = new StringBuilder();
         boolean inQuotes = false;
-        for (int i = 0; i < line.length(); i++) {
-            char c = line.charAt(i);
+        int line = 1;
+        int recordStart = 1;
+
+        for (int i = 0; i < content.length(); i++) {
+            char c = content.charAt(i);
             if (inQuotes) {
                 if (c == '"') {
-                    if (i + 1 < line.length() && line.charAt(i + 1) == '"') {
+                    if (i + 1 < content.length() && content.charAt(i + 1) == '"') {
                         current.append('"');
                         i++;
                     } else {
                         inQuotes = false;
                     }
                 } else {
+                    if (c == '\n') {
+                        line++;
+                    }
                     current.append(c);
                 }
             } else if (c == '"') {
@@ -56,11 +79,23 @@ final class CsvUtil {
             } else if (c == ',') {
                 fields.add(current.toString());
                 current.setLength(0);
+            } else if (c == '\r') {
+                // part of \r\n outside quotes: ignore, the \n ends the record
+            } else if (c == '\n') {
+                fields.add(current.toString());
+                records.add(new Record(recordStart, fields));
+                fields = new ArrayList<>();
+                current.setLength(0);
+                line++;
+                recordStart = line;
             } else {
                 current.append(c);
             }
         }
-        fields.add(current.toString());
-        return fields;
+        if (current.length() > 0 || !fields.isEmpty()) {   // last record without a trailing line break
+            fields.add(current.toString());
+            records.add(new Record(recordStart, fields));
+        }
+        return records;
     }
 }
