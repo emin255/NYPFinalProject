@@ -7,11 +7,13 @@ import persistence.DataStore;
 import persistence.FileStorage;
 import service.EnrollmentManager;
 import service.PrerequisiteChecker;
+import service.SectionManager;
 import service.TimetableConflictChecker;
 
 import javax.swing.*;
 import java.awt.*;
 import java.io.IOException;
+import java.time.LocalDate;
 
 // AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 /**
@@ -25,6 +27,7 @@ public class AppContext {
     private final PrerequisiteChecker prerequisiteChecker = new PrerequisiteChecker();
     private final TimetableConflictChecker conflictChecker = new TimetableConflictChecker();
     private final EnrollmentManager enrollmentManager = new EnrollmentManager(prerequisiteChecker, conflictChecker);
+    private final SectionManager sectionManager = new SectionManager();
 
     private UserAccount currentAccount;   // null when nobody is logged in
 
@@ -47,6 +50,15 @@ public class AppContext {
     public PrerequisiteChecker getPrerequisiteChecker() { return prerequisiteChecker; }
     public TimetableConflictChecker getConflictChecker() { return conflictChecker; }
     public EnrollmentManager getEnrollmentManager() { return enrollmentManager; }
+    public SectionManager getSectionManager() { return sectionManager; }
+
+    /**
+     * Registration-period rule lives in the GUI (team decision): enroll / drop / waitlist buttons
+     * work only while the semester's registration window contains today. No semester = closed.
+     */
+    public boolean isRegistrationOpen() {
+        return store.getSemester() != null && store.getSemester().isRegistrationOpen(LocalDate.now());
+    }
 
     public UserAccount getCurrentAccount() { return currentAccount; }
     public void setCurrentAccount(UserAccount account) { this.currentAccount = account; }
