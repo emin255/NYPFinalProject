@@ -9,7 +9,7 @@ import model.TimeSlot;
 
 import java.util.ArrayList;
 
-// AI: Gemini Neon — reviewed by <name>, <date> — <what was changed after review>
+// AI: Gemini Neon, revised with Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 public class TimetableConflictChecker {
 
     public boolean isStudentSectionOverlaps(ArrayList<Student> students, String studentId,
@@ -17,27 +17,24 @@ public class TimetableConflictChecker {
         Student student = Lookup.findStudent(students, studentId);
         Section targetSection = Lookup.findSection(sections, sectionId);
 
-        student.getOperationLock().lock();
-        try {
-            for (Enrollment enrollment : student.getCurrentEnrollments()) {
-                if (enrollment.getStatus() != STATUS.ACTIVE) {
-                    continue;
-                }
-                Section enrolledSection = enrollment.getSection();
-                for (TimeSlot existingSlot : enrolledSection.getTimeSlots()) {
-                    for (TimeSlot targetSlot : targetSection.getTimeSlots()) {
-                        if (existingSlot.getDay() == targetSlot.getDay()
-                                && existingSlot.getStartHour().isBefore(targetSlot.getEndHour())
-                                && targetSlot.getStartHour().isBefore(existingSlot.getEndHour())) {
-                            return true;
-                        }
+        // No locking here: locks are taken only by EnrollmentManager, always student -> section.
+        // A checker only reads; taking a lock here could reverse that order for a future caller.
+        for (Enrollment enrollment : student.getCurrentEnrollments()) {
+            if (enrollment.getStatus() != STATUS.ACTIVE) {
+                continue;
+            }
+            Section enrolledSection = enrollment.getSection();
+            for (TimeSlot existingSlot : enrolledSection.getTimeSlots()) {
+                for (TimeSlot targetSlot : targetSection.getTimeSlots()) {
+                    if (existingSlot.getDay() == targetSlot.getDay()
+                            && existingSlot.getStartHour().isBefore(targetSlot.getEndHour())
+                            && targetSlot.getStartHour().isBefore(existingSlot.getEndHour())) {
+                        return true;
                     }
                 }
             }
-            return false;
-        } finally {
-            student.getOperationLock().unlock();
         }
+        return false;
     }
 
     public boolean isClassroomBookingOverlaps(ArrayList<Section> sections, TimeSlot timeSlot, Classroom classroom) {

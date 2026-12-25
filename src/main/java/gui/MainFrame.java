@@ -61,10 +61,8 @@ public class MainFrame extends JFrame {
 
     private void buildStudentMenu() {
         addPage("My courses", new MyCoursesPanel(ctx));
-        addPage("Course registration", new PlaceholderPanel("Course registration",
-                "Search sections by course code, instructor, day; enroll / drop / join waitlist. (Arda)"));
-        addPage("My timetable", new PlaceholderPanel("My timetable",
-                "Weekly grid of active enrollments, conflicts highlighted. (Arda)"));
+        addPage("Course registration", new CourseRegistrationPanel(ctx));
+        addPage("My timetable", new TimetablePanel(ctx));
         addPage("Transcript", new TranscriptPanel(ctx));
     }
 
@@ -74,10 +72,10 @@ public class MainFrame extends JFrame {
     }
 
     private void buildAdminMenu() {
-        addPage("Courses & sections", new PlaceholderPanel("Courses & sections", "Add / edit courses and sections."));
-        addPage("Classroom assignment", new PlaceholderPanel("Classroom assignment", "Assign classrooms to sections."));
-        addPage("Registration period", new PlaceholderPanel("Registration period", "Open / close registration."));
-        addPage("Reports", new PlaceholderPanel("Reports", "Start long reports (Scenario 2). (Arda)"));
+        addPage("Courses & sections", new CoursesSectionsPanel(ctx));
+        addPage("Classroom assignment", new ClassroomAssignmentPanel(ctx));
+        addPage("Registration period", new RegistrationPeriodPanel(ctx));
+        addPage("Reports", new ReportsPanel(ctx));
         addPage("Simulation", new SimulationPanel());
     }
 

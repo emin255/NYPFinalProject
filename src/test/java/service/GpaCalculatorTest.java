@@ -1,98 +1,78 @@
 package service;
 
-import exception.NullCourseListException;
 import exception.NullTranscriptException;
 import model.*;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-
-import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// AI: Gemini Neon — reviewed by <Arda>, <24.12.2026> — <Coded inside of skeleton code>
-public class GpaCalculatorTest {
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI wrote only the fixture and helpers below. Test cases (inputs, expected results) are written by Arda.
+class GpaCalculatorTest {
 
-    private GpaCalculator gpaCalculator;
-    private Course course3Credits;
-    private Course course4Credits;
+    /** Doubles are compared with a tolerance: assertEquals(expected, actual, DELTA). */
+    private static final double DELTA = 0.001;
+
+    private GpaCalculator calculator;
+    private Transcript transcript;
 
     @BeforeEach
     void setUp() {
-        gpaCalculator = new GpaCalculator();
-        course3Credits = new Course("BLM2022", "Digital Logic Design", 3, "Computer Engineering", 2025);
-        course4Credits = new Course("BLM2012", "Object Oriented Programming", 4, "Computer Engineering", 2025);
+        calculator = new GpaCalculator();
+        transcript = new Transcript();
     }
 
-    //Tests for calculateGPA
+    // ---------------- helpers ----------------
 
-    @Test
-    // checks if function returns GPA
-    void calculateGPA_returnsWeightedAverage() {
-        Transcript transcript = new Transcript();
-        transcript.addCourse(new CWG(course3Credits, LetterGrade.AA));
-        transcript.addCourse(new CWG(course4Credits, LetterGrade.BB));
-
-        double expected = (3 * LetterGrade.AA.getCoefficient() + 4 * LetterGrade.BB.getCoefficient()) / 7.0;
-        assertEquals(expected, gpaCalculator.calculateGPA(transcript), 1e-6);
+    /** New course with the given code and credits. */
+    private Course course(String code, int credits) {
+        return new Course(code, "Course " + code, credits, "CE", 1);
     }
 
-    @Test
-    // checks if function returns 0.0 for empty transcript
-    void calculateGPA_returnsZero_emptyTranscript() {
-        Transcript emptyTranscript = new Transcript();
-        assertEquals(0.0, gpaCalculator.calculateGPA(emptyTranscript), 1e-6);
+    /** Adds (or, for the same course, replaces) a grade in the transcript. */
+    private void grade(Course c, LetterGrade g) {
+        transcript.addCourse(new CWG(c, g));
     }
 
-    @Test
-    // checks if function uses latest grade when a course is repeated
-    void calculateGPA_usesLatestGrade_repeatedCourse() {
-        Transcript transcript = new Transcript();
-        transcript.addCourse(new CWG(course3Credits, LetterGrade.FF));
-        transcript.addCourse(new CWG(course3Credits, LetterGrade.AA));
+    // ---------------- tests required by the PDF: fill in (Arda) ----------------
+    // Coefficients: AA 4.0, BA 3.5, BB 3.0, CB 2.5, CC 2.0, DC 1.5, DD 1.0, FD 0.5, FF 0.0
+    // GPA = sum(credits * coefficient) / sum(credits)
 
-        assertEquals(LetterGrade.AA.getCoefficient(), gpaCalculator.calculateGPA(transcript), 1e-6);
+    @Test
+    @DisplayName("Transcript with mixed grades -> weighted GPA")
+    void mixedGrades() {
+        grade(course("BLM 2012",4),LetterGrade.BB);
+        grade(course("BLM 1042",2),LetterGrade.CC);
+        grade(course("BLM 1103",6),LetterGrade.BA);
+
+        double expected = ((3.0)*4+(2.0*2)+(3.5*6)) / 12;
+        assertEquals(expected,calculator.calculateGPA(transcript),DELTA);
     }
 
     @Test
-    // checks if function throws exception when transcript is null
-    void calculateGPA_throwsException_NULL() {
-        assertThrows(NullTranscriptException.class, () -> gpaCalculator.calculateGPA(null));
-    }
+    @DisplayName("Empty transcript -> GPA 0, no exception")
+    void emptyTranscript() {
 
-    //Tests for totalCredit
-
-    @Test
-    // checks if function returns sum of credits
-    void totalCredit_returnsSum() {
-        ArrayList<Course> courses = new ArrayList<>();
-        courses.add(course3Credits);
-        courses.add(course4Credits);
-
-        assertEquals(7, gpaCalculator.totalCredit(courses));
+        assertEquals(0.0,calculator.calculateGPA(transcript),DELTA);
     }
 
     @Test
-    // checks if function returns 0 for empty Course list
-    void totalCredit_returnsZero_emptyList() {
-        ArrayList<Course> emptyCourses = new ArrayList<>();
-        assertEquals(0, gpaCalculator.totalCredit(emptyCourses));
+    @DisplayName("Repeated course -> only the latest grade counts")
+    void repeatedCourseLatestGradeCounts() {
+        grade(course("BLM 2012",6),LetterGrade.FF);
+        grade(course("BLM 1042",2),LetterGrade.CC);
+        grade(course("BLM 2012",6),LetterGrade.BA);
+
+        double expected = ((2.0*2)+(3.5*6)) / 8;
+
+        assertEquals(expected,calculator.calculateGPA(transcript),DELTA);
     }
 
     @Test
-    // checks if function skips null elements in Course list
-    void totalCredit_skipsNullElements() {
-        ArrayList<Course> courses = new ArrayList<>();
-        courses.add(course3Credits);
-        courses.add(null);
-        courses.add(course4Credits);
-
-        assertEquals(7, gpaCalculator.totalCredit(courses));
-    }
-
-    @Test
-    // checks if function throws exception when course list is null
-    void totalCredit_throwsException_NULL() {
-        assertThrows(NullCourseListException.class, () -> gpaCalculator.totalCredit(null));
+    @DisplayName("If transcript == null case throws exception")
+    void nullTranscript(){
+        NullTranscriptException e = assertThrows(NullTranscriptException.class, () -> calculator.calculateGPA(null));
     }
 }

@@ -8,7 +8,7 @@ import model.Transcript;
 
 import java.util.ArrayList;
 
-// AI: Gemini Neon — reviewed by <name>, <date> — <what was changed after review>
+// AI: Gemini Neon, revised with Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
 public class GpaCalculator {
 
     public double calculateGPA(Transcript transcript) {
@@ -19,10 +19,7 @@ public class GpaCalculator {
         double weightedSum = 0.0;
         int totalCredits = 0;
 
-        for (CWG cwg : transcript.getCourses()) {
-            if (cwg == null) {
-                continue;
-            }
+        for (CWG cwg : transcript.getCourses()) {   // Transcript never holds null entries
             int credits = cwg.getCourse().getCredits();
             weightedSum += credits * cwg.getGrade().getCoefficient();
             totalCredits += credits;
@@ -35,6 +32,7 @@ public class GpaCalculator {
         return weightedSum / totalCredits;
     }
 
+    /** Total credits taken, failed (FF) courses included (team decision). */
     public int totalCredit(ArrayList<Course> courses) {
         if (courses == null) {
             throw new NullCourseListException("Course list cannot be null");
@@ -42,9 +40,6 @@ public class GpaCalculator {
 
         int total = 0;
         for (Course course : courses) {
-            if (course == null) {
-                continue;
-            }
             total += course.getCredits();
         }
         return total;
