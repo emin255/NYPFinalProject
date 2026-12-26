@@ -11,7 +11,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by Arda, 25.12.2026 — fixture kept, test cases written by Arda (except nullTranscript, see below)
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Arda, 25.12.2026 — fixture kept, test cases written by Arda (except failedUpdateRollsBack, see below)
 // These tests were added AFTER finding defects in the AI-generated SectionManager.
 class SectionManagerTest {
 

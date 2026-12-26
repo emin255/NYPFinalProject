@@ -67,7 +67,7 @@ class GpaCalculatorTest {
 
         assertEquals(expected,calculator.calculateGPA(transcript),DELTA);
     }
-
+    // AI: Claude Opus 5.5 (claude.ai) — written by Claude, reviewed by Arda, 25.12.2026 — no changes
     @Test
     @DisplayName("If transcript == null case throws exception")
     void nullTranscript(){

@@ -8,8 +8,8 @@ import model.Transcript;
 
 import java.util.ArrayList;
 
-// AI: Gemini Neon, revised with Claude Opus 5.5 (claude.ai) — reviewed by name, 23.12.2026 — null - exception, empty list -> 0>
-// AI: Gemini Neon, revised with Claude Opus 5.5 (claude.ai) — reviewed by name, 25.12.2026 — dead null controls deleted
+// AI: Gemini Neon, revised with Claude Opus 5.5 (claude.ai) — reviewed by Arda, 23.12.2026 — null -> exception, empty list -> 0
+// AI: Gemini Neon, revised with Claude Opus 5.5 (claude.ai) — reviewed by Arda, 25.12.2026 — dead null checks removed
 public class GpaCalculator {
 
     public double calculateGPA(Transcript transcript) {
