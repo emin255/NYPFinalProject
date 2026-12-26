@@ -7,7 +7,7 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <24.12.2026> — <nothing changed after review>
 /**
  * Student weekly timetable: MON-FRI columns, 08:00-20:00 rows. Each ACTIVE section is a block;
  * a block that overlaps another active block is drawn red (conflict). Waitlisted sections are not shown.

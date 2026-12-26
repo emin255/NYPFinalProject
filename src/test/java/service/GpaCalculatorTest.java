@@ -54,7 +54,6 @@ class GpaCalculatorTest {
     @Test
     @DisplayName("Empty transcript -> GPA 0, no exception")
     void emptyTranscript() {
-
         assertEquals(0.0,calculator.calculateGPA(transcript),DELTA);
     }
 

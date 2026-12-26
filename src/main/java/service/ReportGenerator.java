@@ -8,7 +8,7 @@ import model.TimeSlot;
 import java.time.Duration;
 import java.util.*;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Arda>, <24.12.2026> — <nothing changed after review>
 /**
  * Scenario 2 reports. Works on a SNAPSHOT taken on the GUI thread (snapshot(...)), never on the live
  * objects, so the background thread cannot see half-changed data or hit a ConcurrentModificationException

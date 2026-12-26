@@ -7,7 +7,7 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <24.12.2026> — <nothing changed after review>
 /**
  * Admin: two tabs. Courses: add / edit / delete courses and their prerequisites.
  * Sections: create / update / delete sections through SectionManager (ids are generated, CODE-n).

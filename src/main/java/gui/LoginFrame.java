@@ -6,7 +6,7 @@ import model.UserAccount;
 import javax.swing.*;
 import java.awt.*;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <24.12.2026> — <nothing changed after review>
 /**
  * Step 1: choose the role (Student / Instructor / Admin). Step 2: that role's login form.
  * A user can only log in with the role stored for the account in users.csv.

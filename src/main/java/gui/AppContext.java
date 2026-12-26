@@ -15,7 +15,7 @@ import java.awt.*;
 import java.io.IOException;
 import java.time.LocalDate;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <24.12.2026> — <nothing changed after review>
 /**
  * Shared objects every screen needs: the data, the storage and the managers, plus who is logged in.
  * Threading rule: every change to the DataStore and every save() happens on the Swing (EDT) thread,

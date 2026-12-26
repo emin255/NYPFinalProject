@@ -7,7 +7,7 @@ import java.awt.*;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <24.12.2026> — <nothing changed after review>
 /** Admin: shows the registration window and opens / closes it (Semester.openRegistration / closeRegistration). */
 public class RegistrationPeriodPanel extends JPanel implements Refreshable {
     private final AppContext ctx;
