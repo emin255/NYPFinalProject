@@ -11,8 +11,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by name, date — what was changed after review
-// AI wrote only the fixture and helpers below. Test cases are written by Arda.
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Arda, 25.12.2026 — fixture kept, test cases written by Arda (except nullTranscript, see below)
 // These tests were added AFTER finding defects in the AI-generated SectionManager.
 class SectionManagerTest {
 
@@ -108,7 +107,7 @@ class SectionManagerTest {
         timeSlots.add(slot(DAY.THURSDAY,9,11));
         IllegalArgumentException e = assertThrows(IllegalArgumentException.class,() -> manager.updateSection(sections,sec.getSectionId(),course,"I1",80,timeSlots,room,students,instructors));
     }
-
+    // AI: Claude Opus 5.5 (claude.ai) — written by Claude, reviewed by Emin, 26.12.2026 — no changes
     @Test
     @DisplayName("updateSection rolls back all fields when the classroom is double-booked")
     void failedUpdateRollsBack() {

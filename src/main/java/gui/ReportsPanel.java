@@ -9,7 +9,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.concurrent.ExecutionException;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 24.12.2026 — nothing changed after review
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 25.12.2026 — nothing changed after review
 /**
  * Scenario 2: reports run on a background thread (SwingWorker); the GUI stays usable meanwhile.
  * Rule for a second click while a report runs (team decision): ignored - the button is disabled until it ends.
