@@ -1,6 +1,6 @@
 package model;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <20.12.2026> — <Language changed to English>
 /** Student With Grade: (student, grade) pair used when an instructor enters grades. */
 public class SWG {
     private final String studentId;

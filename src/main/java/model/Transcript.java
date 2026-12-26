@@ -4,7 +4,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <20.12.2026> — <student includes transcript>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <22.12.2026> — <a retaken course's grade overwrites the old grade; transcript does not contain GPA, it is calculated on demand by GpaCalculator>
 public class Transcript {
     // Holds at most one entry per course. Previous grades of a repeated course are not kept.
     // GPA is not stored here; it is computed on demand by GpaCalculator.

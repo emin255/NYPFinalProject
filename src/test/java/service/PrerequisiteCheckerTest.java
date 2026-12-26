@@ -10,7 +10,7 @@ import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <23.12.2026> — <fixture kept as is, all test cases written by emin>
 // AI wrote only the fixture and helpers below. Test cases (inputs, expected results) are chosen by Emin.
 class PrerequisiteCheckerTest {
 
@@ -102,31 +102,45 @@ class PrerequisiteCheckerTest {
     @Test
     @DisplayName("Credit limit: one credit over the limit -> rejected")
     void overCreditLimit() {
-        giveActiveCredits(student,24);
-        boolean result = canTake(student,intro);
+        giveGrade(student,intro,LetterGrade.AA);
+        giveActiveCredits(student,23);
+        boolean result = canTake(student,advancedSection);
+        assertFalse(result);
     }
 
     @Test
     @DisplayName("Credit limit: exactly at the limit -> accepted")
     void exactlyAtCreditLimit() {
-        fail("TODO (Emin)");
+        giveGrade(student,intro,LetterGrade.AA);
+        giveActiveCredits(student,22);
+        boolean result = canTake(student,advancedSection);
+        assertTrue(result);
     }
 
     @Test
     @DisplayName("Repeating a course failed with FF -> accepted (PDF case)")
     void repeatingFailedCourse() {
-        fail("TODO (Emin)");
+        giveGrade(student,intro,LetterGrade.FF);
+        Section introSection = addSection("INTRO",intro);
+        boolean result = canTake(student,introSection);
+        assertTrue(result);
     }
 
     @Test
     @DisplayName("Year rule: course one year above -> accepted")
     void courseOneYearAbove() {
-        fail("TODO (Emin)");
+        Course thirdYearCourse = new Course("BLM3013","thirdYear",4,"CE",3);
+        Section thirdYearSection = addSection("third",thirdYearCourse);
+        boolean result = canTake(student,thirdYearSection);
+        assertTrue(result);
     }
 
     @Test
     @DisplayName("Year rule: course two years above -> rejected")
     void courseTwoYearsAbove() {
-        fail("TODO (Emin)");
+        Course fourthYearCourse = new Course("BLM4014","fourthYear",4,"CE",4);
+        Section fourthYearSection = addSection("fourth",fourthYearCourse);
+        boolean result = canTake(student,fourthYearSection);
+        assertFalse(result);
     }
 }

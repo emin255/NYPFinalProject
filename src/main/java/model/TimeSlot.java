@@ -3,7 +3,7 @@ package model;
 import java.time.LocalTime;
 import java.util.Objects;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <20.12.2026> — <Language changed to English>
 public class TimeSlot {
     private final DAY day;
     private final LocalTime startHour;

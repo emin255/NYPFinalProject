@@ -1,0 +1,493 @@
+@startuml NYP_Final_Project
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam linetype ortho
+
+' ─────────────────────────────────────────────────────────────
+' ENUMS
+' ─────────────────────────────────────────────────────────────
+package "model (enums)" {
+
+  enum DAY {
+    MONDAY
+    TUESDAY
+    WEDNESDAY
+    THURSDAY
+    FRIDAY
+  }
+
+  enum STATUS {
+    ACTIVE
+    WAITLISTED
+    DROPPED
+  }
+
+  enum LetterGrade {
+    AA
+    BA
+    BB
+    CB
+    CC
+    DC
+    DD
+    FD
+    FF
+    --
+    +getCoefficient() : double
+  }
+
+  enum Role {
+    ADMIN
+    INSTRUCTOR
+    STUDENT
+  }
+
+}
+
+' ─────────────────────────────────────────────────────────────
+' MODEL – core
+' ─────────────────────────────────────────────────────────────
+package "model" {
+
+  abstract class User {
+    - id : String
+    - name : String
+    - surname : String
+    - entryYear : short
+    --
+    +getId() : String
+    +getName() : String
+    +getSurname() : String
+    +getEntryYear() : short
+    +getYearAt(date : LocalDate) : int
+  }
+
+  class Student {
+    - department : String
+    - operationLock : ReentrantLock
+    --
+    +getDepartment() : String
+    +getCompletedCourses() : Transcript
+    +getCurrentEnrollments() : List<Enrollment>
+    +getOperationLock() : ReentrantLock
+    +addEnrollment(e : Enrollment)
+    +removeEnrollment(e : Enrollment)
+  }
+
+  class Instructor {
+    --
+    +getGivenSection() : List<Section>
+    +addGivenSection(s : Section)
+    +removeGivenSection(s : Section)
+    +enterGrades(sections, sectionId, swg) : void
+  }
+
+  class Course {
+    - courseCode : String
+    - title : String
+    - credits : int
+    - department : String
+    - year : int
+    --
+    +getCourseCode() : String
+    +getTitle() : String
+    +getCredits() : int
+    +getYear() : int
+    +addPrerequisite(c : Course)
+    +removePrerequisite(c : Course)
+    +getPrerequisites() : List<Course>
+  }
+
+  class Section {
+    - sectionId : String
+    - instructorId : String
+    - quota : int
+    - enrolledCount : int
+    - lock : ReentrantLock
+    --
+    +getSectionId() : String
+    +getQuota() : int
+    +getEnrolledCount() : int
+    +getLock() : ReentrantLock
+    +addStudent(s : Student)
+    +removeStudent(s : Student) : boolean
+    +addToWaitlist(e : Enrollment)
+    +pollWaitlist() : Enrollment
+    +returnToWaitlistHead(e : Enrollment)
+    +getWaitlist() : List<Enrollment>
+    +setQuota(quota : int)
+  }
+
+  class Enrollment {
+    - enrollmentId : String
+    - dateOfEnrollment : LocalDate
+    --
+    +getEnrollmentId() : String
+    +getStudent() : Student
+    +getSection() : Section
+    +getStatus() : STATUS
+    +setStatus(s : STATUS)
+  }
+
+  class Transcript {
+    --
+    +getCourses() : List<CWG>
+    +addCourse(cwg : CWG)
+  }
+
+  class CWG {
+    - course : Course
+    - grade : LetterGrade
+    --
+    +getCourse() : Course
+    +getGrade() : LetterGrade
+  }
+
+  class SWG {
+    - studentId : String
+    - grade : LetterGrade
+    --
+    +getStudentId() : String
+    +getGrade() : LetterGrade
+  }
+
+  class TimeSlot {
+    - day : DAY
+    - startHour : LocalTime
+    - endHour : LocalTime
+    --
+    +getDay() : DAY
+    +getStartHour() : LocalTime
+    +getEndHour() : LocalTime
+  }
+
+  class Classroom {
+    - roomId : String
+    - capacity : int
+    - building : String
+    --
+    +getRoomId() : String
+    +getCapacity() : int
+    +getBuilding() : String
+  }
+
+  class Semester {
+    - name : String
+    - startDate : LocalDate
+    - endDate : LocalDate
+    - enrollStartDate : LocalDate
+    - enrollEndDate : LocalDate
+    --
+    +isRegistrationOpen(date : LocalDate) : boolean
+    +openRegistration(endDate : LocalDate)
+    +closeRegistration()
+  }
+
+  class UserAccount {
+    - userId : String
+    - password : String
+    --
+    +getUserId() : String
+    +getPassword() : String
+    +getRole() : Role
+  }
+
+}
+
+' ─────────────────────────────────────────────────────────────
+' MODEL – inheritance & compositions
+' ─────────────────────────────────────────────────────────────
+
+User <|-- Student
+User <|-- Instructor
+
+Student "1" *-- "1"  Transcript        : completedCourses
+Student "1" *-- "0..*" Enrollment      : currentEnrollments
+
+Transcript "1" *-- "0..*" CWG          : courses
+CWG --> Course
+CWG --> LetterGrade
+
+SWG --> LetterGrade
+
+Instructor "1" o-- "0..*" Section      : givenSection
+
+Section --> Course
+Section "1" o-- "0..1" Classroom
+Section "1" *-- "1..*" TimeSlot        : timeSlots
+Section "1" o-- "0..*" Student         : students (enrolled)
+Section "1" *-- "0..*" Enrollment      : waitlist (FIFO)
+
+Enrollment --> Student
+Enrollment --> Section
+Enrollment --> STATUS
+
+TimeSlot --> DAY
+
+UserAccount --> Role
+
+' ─────────────────────────────────────────────────────────────
+' SERVICE
+' ─────────────────────────────────────────────────────────────
+package "service" {
+
+  class EnrollmentManager {
+    --
+    +enrollStudent(sections, sectionId, students, studentId)
+    +enrollStudent(sections, sectionId, students, studentId,\n  synchronizedMode, delayMillis)
+    +dropStudent(sections, sectionId, students, studentId)
+    +joinWaitlist(sections, sectionId, students, studentId)
+    +fillFromWaitlist(sections, sectionId, students)
+  }
+
+  class PrerequisiteChecker {
+    +{static} MAX_CREDIT : int = 25
+    --
+    +isStudentCompatibleforSection(\n  studentId, students, sections, sectionId) : boolean
+    +isStudentCompatibleforSection(\n  studentId, students, sections, sectionId, date) : boolean
+  }
+
+  class TimetableConflictChecker {
+    --
+    +isStudentSectionOverlaps(\n  students, studentId, sectionId, sections) : boolean
+    +isClassroomBookingOverlaps(\n  sections, timeSlot, classroom) : boolean
+  }
+
+  class SectionManager {
+    --
+    +createSection(sections, course, instructorId,\n  quota, timeSlots) : Section
+    +updateSection(sections, sectionId, course,\n  instructorId, quota, timeSlots,\n  classroom, students, instructors)
+    +deleteSection(sections, sectionId, instructors)
+    +assignClassroom(sections, sectionId, classroom) : boolean
+  }
+
+  class GpaCalculator {
+    --
+    +calculateGPA(transcript : Transcript) : double
+    +totalCredit(courses : List<Course>) : int
+  }
+
+  class Lookup {
+    --
+    +{static} findSection(sections, id) : Section
+    +{static} findStudent(students, id) : Student
+    +{static} findInstructor(instructors, id) : Instructor
+  }
+
+  class ReportGenerator {
+    --
+    +snapshot(store : DataStore) : Input
+    +sectionReport(input : Input) : List<Object[]>
+    +classroomReport(input : Input) : List<Object[]>
+    +instructorReport(input : Input) : List<Object[]>
+  }
+
+}
+
+EnrollmentManager --> PrerequisiteChecker
+EnrollmentManager --> TimetableConflictChecker
+SectionManager --> EnrollmentManager
+SectionManager --> TimetableConflictChecker
+SectionManager --> PrerequisiteChecker
+
+EnrollmentManager ..> Section
+EnrollmentManager ..> Student
+TimetableConflictChecker ..> Student
+TimetableConflictChecker ..> Section
+TimetableConflictChecker ..> Classroom
+PrerequisiteChecker ..> Student
+PrerequisiteChecker ..> Section
+GpaCalculator ..> Transcript
+GpaCalculator ..> Course
+Lookup ..> Section
+Lookup ..> Student
+Lookup ..> Instructor
+
+' ─────────────────────────────────────────────────────────────
+' PERSISTENCE
+' ─────────────────────────────────────────────────────────────
+package "persistence" {
+
+  class DataStore {
+    --
+    +getClassrooms() : ArrayList<Classroom>
+    +getCourses() : ArrayList<Course>
+    +getSections() : ArrayList<Section>
+    +getStudents() : ArrayList<Student>
+    +getInstructors() : ArrayList<Instructor>
+    +getAccounts() : ArrayList<UserAccount>
+    +getSemester() : Semester
+    +setSemester(s : Semester)
+  }
+
+  class FileStorage {
+    - dir : Path
+    - rwLock : ReentrantReadWriteLock
+    --
+    +save(store : DataStore)
+    +load() : DataStore
+  }
+
+  class CsvUtil <<utility>> {
+    --
+    +{static} toLine(fields : String...) : String
+    +{static} parseRecords(content : String) : List<Record>
+  }
+
+  class SampleData <<utility>> {
+    --
+    +{static} fill(store : DataStore)
+  }
+
+}
+
+DataStore "1" *-- "0..*" Classroom
+DataStore "1" *-- "0..*" Course
+DataStore "1" *-- "0..*" Section
+DataStore "1" *-- "0..*" Student
+DataStore "1" *-- "0..*" Instructor
+DataStore "1" *-- "0..*" UserAccount
+DataStore "1" o-- "0..1" Semester
+
+FileStorage ..> DataStore
+SampleData ..> DataStore
+
+' ─────────────────────────────────────────────────────────────
+' EXCEPTION HIERARCHY
+' ─────────────────────────────────────────────────────────────
+package "exception" {
+
+  class RuntimeException <<Java>> {
+  }
+
+  class EnrollmentException {
+  }
+
+  class AlreadyEnrolledException {
+  }
+  class AlreadyWaitlistedException {
+  }
+  class SectionFullException {
+  }
+  class NotEnrolledException {
+  }
+  class PrerequisiteNotMetException {
+  }
+  class TimetableConflictException {
+  }
+  class StudentBusyException {
+  }
+
+  class SectionNotFoundException {
+  }
+  class StudentNotFoundException {
+  }
+  class InstructorNotFoundException {
+  }
+  class NullCourseListException {
+  }
+  class NullTranscriptException {
+  }
+
+}
+
+RuntimeException <|-- EnrollmentException
+EnrollmentException <|-- AlreadyEnrolledException
+EnrollmentException <|-- AlreadyWaitlistedException
+EnrollmentException <|-- SectionFullException
+EnrollmentException <|-- NotEnrolledException
+EnrollmentException <|-- PrerequisiteNotMetException
+EnrollmentException <|-- TimetableConflictException
+EnrollmentException <|-- StudentBusyException
+
+RuntimeException <|-- SectionNotFoundException
+RuntimeException <|-- StudentNotFoundException
+RuntimeException <|-- InstructorNotFoundException
+RuntimeException <|-- NullCourseListException
+RuntimeException <|-- NullTranscriptException
+
+' ─────────────────────────────────────────────────────────────
+' GUI – AppContext (central hub)
+' ─────────────────────────────────────────────────────────────
+package "gui" {
+
+  interface Refreshable {
+    +refresh()
+  }
+
+  class AppContext {
+    --
+    +getStore() : DataStore
+    +save(parent : Component)
+    +isRegistrationOpen() : boolean
+    +getCurrentAccount() : UserAccount
+    +getCurrentStudent() : Student
+    +getCurrentInstructor() : Instructor
+  }
+
+  class App <<entry point>> {
+    +{static} main(args : String[])
+  }
+
+  class MainFrame {
+  }
+
+  class LoginFrame {
+  }
+
+  class SimulationPanel {
+    - SECTION_COUNT : int = 5
+    - DEFAULT_STUDENTS : int = 200
+    - DELAY_MILLIS : long = 2
+  }
+
+  class ReportsPanel {
+    - SIMULATED_WORK_MILLIS : long = 4000
+  }
+
+  class CourseRegistrationPanel {
+  }
+  class MyCoursesPanel {
+  }
+  class TimetablePanel {
+  }
+  class TranscriptPanel {
+  }
+  class CoursesSectionsPanel {
+  }
+  class ClassroomAssignmentPanel {
+  }
+  class GradeEntryPanel {
+  }
+  class MySectionsPanel {
+  }
+  class RegistrationPeriodPanel {
+  }
+
+}
+
+AppContext "1" *-- "1" DataStore
+AppContext "1" *-- "1" FileStorage
+AppContext "1" *-- "1" EnrollmentManager
+AppContext "1" *-- "1" SectionManager
+AppContext "1" *-- "1" PrerequisiteChecker
+AppContext "1" *-- "1" TimetableConflictChecker
+AppContext "1" o-- "0..1" UserAccount   : currentAccount
+
+App ..> AppContext
+MainFrame ..> AppContext
+LoginFrame ..> AppContext
+
+Refreshable <|.. CourseRegistrationPanel
+Refreshable <|.. MyCoursesPanel
+Refreshable <|.. TimetablePanel
+Refreshable <|.. TranscriptPanel
+Refreshable <|.. CoursesSectionsPanel
+Refreshable <|.. ClassroomAssignmentPanel
+Refreshable <|.. GradeEntryPanel
+Refreshable <|.. MySectionsPanel
+Refreshable <|.. RegistrationPeriodPanel
+Refreshable <|.. ReportsPanel
+
+@enduml

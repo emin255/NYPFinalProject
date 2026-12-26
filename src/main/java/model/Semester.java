@@ -2,7 +2,7 @@ package model;
 
 import java.time.LocalDate;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <22.12.2026> — <Section Enrollment methods>
 public class Semester {
     private final String name;
     private LocalDate startDate;
