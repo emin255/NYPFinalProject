@@ -1,6 +1,6 @@
 package model;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <20.12.2026> — <Language changed to English>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 20.12.2026 — Language changed to English
 /** Course With Grade: one (course, grade) pair in a transcript. */
 public class CWG {
     private final Course course;

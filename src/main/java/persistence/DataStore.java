@@ -4,7 +4,7 @@ import model.*;
 
 import java.util.ArrayList;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <20.12.2026> — <nothing changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 20.12.2026 — nothing changed after review
 /**
  * Everything the running program keeps in memory. FileStorage saves this whole object to data/*.csv
  * and loads it back. Managers receive these lists; they never touch files themselves.

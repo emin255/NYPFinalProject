@@ -8,7 +8,7 @@ import exception.InstructorNotFoundException;
 import model.Instructor;
 import java.util.ArrayList;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <20.12.2026> — <nothing changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 20.12.2026 — findInstructor added (Gemini, by Arda)
 /** Shared id -> object lookups for the service classes, so each class does not write its own loop. */
 public final class Lookup {
 

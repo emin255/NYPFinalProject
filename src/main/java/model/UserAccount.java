@@ -1,6 +1,6 @@
 package model;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <20.12.2026> — <nothing changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 20.12.2026 — nothing changed after review
 /**
  * Login data, kept separate from Student / Instructor (stored in its own file, users.csv).
  * The password is stored as plain text on purpose: a deliberate simplification for this project.

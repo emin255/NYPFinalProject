@@ -8,7 +8,7 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <24.12.2026> — <nothing changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Arda, 25.12.2026 — nothing changed after review
 /** Admin: pick a section and a classroom; SectionManager.assignClassroom checks capacity and double booking. */
 public class ClassroomAssignmentPanel extends JPanel implements Refreshable {
     private final AppContext ctx;

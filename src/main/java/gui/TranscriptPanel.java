@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <24.12.2026> — <nothing changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 24.12.2026 — nothing changed after review
 /**
  * Student: completed courses with grades, GPA and total credits; "Export" writes the same content to a .txt file.
  * Total credits = all credits taken, failed courses included (team decision); the label says so.

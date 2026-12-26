@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <22.12.2026> — <year added,prerequisites set>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 22.12.2026 — year added,prerequisites set
 public class Course {
     private final String courseCode;
     private String title;

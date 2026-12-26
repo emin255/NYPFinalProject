@@ -10,8 +10,7 @@ import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
-// AI wrote only the fixture and helpers below. Test cases (inputs, expected results) are chosen by Emin.
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 23.12.2026 — fixture kept, all test cases written by Emin
 class EnrollmentManagerTest {
 
     private EnrollmentManager manager;

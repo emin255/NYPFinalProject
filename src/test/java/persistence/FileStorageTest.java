@@ -17,6 +17,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 23.12.2026 — fixture kept, all test cases written by Emin
 public class FileStorageTest {
     @TempDir
     Path dir;

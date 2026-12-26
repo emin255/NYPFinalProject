@@ -3,7 +3,7 @@ package model;
 import java.time.LocalDate;
 import java.util.Objects;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <22.12.2026> — <year->entryYear getYearAt written>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 22.12.2026 — year-entryYear getYearAt written>
 public abstract class User {
     private final String id;
     private String name;

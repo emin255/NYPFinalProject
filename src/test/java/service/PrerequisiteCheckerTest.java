@@ -10,8 +10,7 @@ import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <23.12.2026> — <fixture kept as is, all test cases written by emin>
-// AI wrote only the fixture and helpers below. Test cases (inputs, expected results) are chosen by Emin.
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 23.12.2026 — fixture kept, all test cases written by Emin
 class PrerequisiteCheckerTest {
 
     /** Fixed "today" so the year rule does not depend on the day the tests run. */

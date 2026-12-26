@@ -7,8 +7,8 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.locks.ReentrantLock;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Arda>, <24.12.2026> — <instructorId added instead of instructorName for better searching>
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <22.12.2026> — <setQuota gets a Lock and throws an Exception if admin sets quota lower than the student count>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Arda, 24.12.2026 — instructorId added instead of instructorName for better searching
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 22.12.2026 — setQuota gets a Lock and throws an Exception if admin sets quota lower than the student count
 public class Section {
     private final String sectionId;
     private Course course;

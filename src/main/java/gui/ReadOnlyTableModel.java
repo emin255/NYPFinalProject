@@ -4,7 +4,7 @@ import javax.swing.table.AbstractTableModel;
 import java.util.ArrayList;
 import java.util.List;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <24.12.2026> — <nothing changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 24.12.2026 — nothing changed after review
 /** Simple table model for screens that only display rows (no cell can be edited). */
 class ReadOnlyTableModel extends AbstractTableModel {
     private final String[] columns;

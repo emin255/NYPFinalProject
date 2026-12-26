@@ -9,7 +9,7 @@ import java.awt.*;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <24.12.2026> — <nothing changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 24.12.2026 — nothing changed after review
 /** Main window after login: a menu of buttons on the left, the chosen screen on the right. */
 public class MainFrame extends JFrame {
     private final AppContext ctx;

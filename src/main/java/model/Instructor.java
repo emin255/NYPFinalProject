@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Arda>, <24.12.2026> — <class synchronized with SectionManager>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Arda, 24.12.2026 — class synchronized with SectionManager
 public class Instructor extends User {
     private final ArrayList<Section> givenSection;
 

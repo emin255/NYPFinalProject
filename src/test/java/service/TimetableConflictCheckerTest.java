@@ -12,7 +12,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by name, date — what was changed after review
 // AI wrote only the fixture and helpers below. Test cases (inputs, expected results) are written by Arda.
 class TimetableConflictCheckerTest {
 

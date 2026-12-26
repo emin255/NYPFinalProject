@@ -2,7 +2,7 @@ package model;
 
 import java.util.Objects;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <20.12.2026> — <Language changed to English>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 20.12.2026 — Language changed to English
 public class Classroom {
     private final String roomId;
     private int capacity;

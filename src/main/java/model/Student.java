@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.locks.ReentrantLock;
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <22.12.2026> — <operation lock set>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 22.12.2026 — operation lock set
 public class Student extends User {
     private final Transcript completedCourses;
     private final ArrayList<Enrollment> currentEnrollments;

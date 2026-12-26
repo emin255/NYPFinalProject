@@ -11,7 +11,7 @@ import java.time.LocalTime;
 import java.util.*;
 import java.util.concurrent.locks.ReentrantReadWriteLock;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <23.12.2026> — <ReadWriteLock, instructorId, file name and line info added in exceptions>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by Emin, 23.12.2026 — ReadWriteLock, instructorId, file name and line info added in exceptions
 /**
  * Saves / loads a DataStore as CSV files in a data/ folder (one file per kind of object).
  *
