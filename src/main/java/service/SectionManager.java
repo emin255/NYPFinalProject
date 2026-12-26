@@ -91,6 +91,7 @@ public class SectionManager {
                     + ") cannot exceed classroom capacity (" + classroom.getCapacity() + ")");
         }
         int oldQuota = section.getQuota();
+        Course oldCourse = section.getCourse();
         ArrayList<TimeSlot> oldSlots = new ArrayList<>(section.getTimeSlots());
         String oldInstructorId = section.getInstructorId();
 
@@ -106,6 +107,8 @@ public class SectionManager {
             section.setClassroom(null);
         } else if (!assignClassroom(sections, sectionId, classroom)) {
             section.setTimeSlots(oldSlots);       // undo the schedule change
+            section.setCourse(oldCourse);
+            section.setQuota(oldQuota);
             throw new IllegalStateException("Classroom " + classroom.getRoomId()
                     + " is already booked at one of these times");
         }

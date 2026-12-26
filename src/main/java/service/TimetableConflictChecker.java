@@ -9,7 +9,7 @@ import model.TimeSlot;
 
 import java.util.ArrayList;
 
-// AI: Gemini Neon, revised with Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Gemini Neon, revised with Claude Opus 5.5 (claude.ai) — reviewed by <Arda>, <23.12.2026> — <return direction,only ACTIVE enrollments included,student lock in checker deleted>
 public class TimetableConflictChecker {
 
     public boolean isStudentSectionOverlaps(ArrayList<Student> students, String studentId,

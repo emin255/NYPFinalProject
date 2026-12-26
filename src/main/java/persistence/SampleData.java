@@ -7,7 +7,7 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <24.12.2026> — <instructor ids>
 /**
  * Demo data written on the very first run (when data/ has no accounts). PLACEHOLDER: the team still has to
  * decide the final sample data for the video; edit this class (or the CSV files) when that is decided.

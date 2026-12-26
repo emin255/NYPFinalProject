@@ -1,12 +1,12 @@
 package service;
 
-import model.*;
+import  model.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
-
+// Fully Written by Emin
 public class PrerequisiteChecker {
     public final static int MAX_CREDIT = 25;
     public boolean isStudentCompatibleforSection(String studentId, ArrayList<Student> students, ArrayList<Section> sections, String sectionId,LocalDate date){

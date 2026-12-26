@@ -8,7 +8,8 @@ import java.util.ArrayList;
 import java.util.UUID;
 import java.util.concurrent.locks.ReentrantLock;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <22.12.2026> — <synchronized-and-delay overload, FIFO waitlist, credit limit, pruning>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <23.12.2026> — <students added into checker signature>
 /**
  * Enrolls and drops students. Locking scheme (designed by Emin):
  *   1. Student.operationLock  - tryLock(); if it fails, StudentBusyException. Always on.

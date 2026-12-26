@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.atomic.AtomicInteger;
 
-// AI: Claude Opus 5.5 (claude.ai) — reviewed by <name>, <date> — <what was changed after review>
+// AI: Claude Opus 5.5 (claude.ai) — reviewed by <Emin>, <24.12.2026> — <quota's for simulations are made editable>
 /**
  * Scenario 1: N students (default 200), each in its own thread, try to enroll at the same moment into one of
  * the sections (chosen at random). Uses its OWN temporary data in memory: nothing here touches the real
